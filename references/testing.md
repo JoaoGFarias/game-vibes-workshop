@@ -19,6 +19,9 @@
 
 ## Games that never stand still
 
+- A headless browser draws a 3D game at two pictures a second on a busy computer. Wait for something in the game to happen (`until(() => car.moved)`), never for a fixed time, and close the browser after each check: an open page keeps drawing.
+- Levels with keys, doors or switches need a solver that walks each one from the start and proves that the exit can be reached and the key is needed. Placing each key where it could be reached at that moment is not enough: in one trial 9 of 1,000 generated dungeons still could not be finished.
+
 For a living world (traffic, crowds, a story), unit tests of the parts leave most of the whole untested.
 
 - **Write a bot** that plays by the same inputs a player has: follow the arrow, take the nearest car, shoot who shoots. It needn't be clever. Run it through the whole game from several seeds. What it can't finish is either unfair or broken, so trace it before changing numbers: print where it is and what it wants every few seconds. Teach the bot what any person would do, such as leaving a car that burns, and fix the game for the rest.
@@ -28,6 +31,8 @@ For a living world (traffic, crowds, a story), unit tests of the parts leave mos
 ## Mutation testing
 
 `scripts/mutation.mjs` lets StrykerJS work out the changes but runs them itself on the plain code. Stryker's own runner executes a copy with every change built in, about ten times slower for tight loops, and counts a slowed-down test that times out as a success.
+
+The tests of a file run one after the other until one notices, so list the quick exact ones first and whole recorded games last. `bash scripts/mutation.sh src/rules.js` tries one file. Recorded games hide gaps: they notice a change by accident in one game and miss it in the next that shares the code, so every module needs exact cases of its own.
 
 - `Unnoticed src/rules.js:40:12 ArithmeticOperator: a + b -> a - b` means no test failed. Write a test that would, or **simplify the code so the difference can't exist**. Many leftovers point at code that isn't needed.
 - Changes that truly make no difference: `// Stryker disable next-line <Mutator>: <why>`. Use it rarely and say why.

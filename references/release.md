@@ -15,6 +15,8 @@
 - [ ] `Esc` and `Q` lead back to the list from everywhere
 - [ ] `icon.svg` reads at 32 pixels; `README.md` has a picture, the keys, how to build and test, and what is *not* checked
 - [ ] Licences and credits for anything that isn't yours. Ideas may come from anywhere; code and art only where the licence allows
+- [ ] `LICENSE`, and `LICENSE-omarchy` with the notice of the template the frame came from
+- [ ] The name and the idea looked up (Steam, itch.io, GitHub) before much is written: two good ones of ours were taken
 - [ ] No personal paths, names or addresses: `git grep -nE "/home/|@"`
 - [ ] The owner has said yes to a public repository
 
@@ -29,5 +31,6 @@ The repository is named `omarchy-<name>-game`, with `index.html` and `icon.svg` 
 ## While working
 
 - Heavy runs go at low priority (`nice -n 19`) with a sensible number of jobs; somebody else may be using the computer.
+- Several helpers at once: one folder each for the game and one each for temporary files. Two scripts called `w.py` in a shared folder, and one helper ran the other's.
 - Look at a file before deleting it, above all in a game's folder: `scratch.html` may be the owner's.
 - Third-party programs may change the desktop when first run; AppImages can be picked up and moved by an AppImage helper. Unpack them in a cache folder (`--appimage-extract`) and run what is inside.

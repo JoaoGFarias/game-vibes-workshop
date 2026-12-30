@@ -5,6 +5,7 @@
 - Six languages: `en`, `pt`, `es`, `fr`, `de` and `zh` (Simplified Chinese). Every text goes in `src/words.js`, one block for each language, with the same keys. In the page: `data-say="key"`. In code: `say('key', { n })`, or `fill(element, 'key')` when it names keys as `{Space}`.
 - Counts are `{ one: '1 tile', other: '{n} tiles' }`. A language gives the forms it has: Chinese has only `{ other: '{n} 张牌' }`. Numbers in gaps are written the way the language does.
 - Never join sentence pieces in code; other languages order them differently. Give each whole sentence a key. For separate items use `listed(parts, LANG)` and for separate sentences `sentences(lines, LANG)`, not `join(', ')` or `join('. ')`: Chinese has its own comma and full stop. Both leave out empty parts.
+- In texts put together from a story's facts, a gap may never change a word outside itself (no "a/an", no gender or case that follows from it): give the gap ready forms instead ("den Schlüssel"). Then each gap can be tested alone; otherwise every combination has to be.
 - `test/words.test.js` checks that every language has every key, with the same gaps and the right plural forms. `test-browser/4-languages.js` checks each screen in each language for cut-off text and for letters the fonts lack; German and French are the longest. It needs `words: WORDS[LANG]` and `end` in `testlib/hooks.js`; `end` finishes the round, so that the end screen has its words.
 - Text drawn into textures needs translating too, and may need a smaller size to fit. Write it with `FACE` as the font (`ctx.font = `28px ${FACE}``), or, with fonts of the game's own, put `${LANG === 'zh' ? `${HAN}, ` : ''}` before the last one.
 - To add a language: a block in `src/shared/words.js` (`language` is its own name for itself, which the options show), one in `src/words.js`, and its key in `turns` in `4-languages.js`, with `repeat` one higher. If the page needs a longer tag than the key, add it to `tagOf` in `src/shared/base.js`. Then look at every screen.
@@ -21,6 +22,8 @@
 
 ## Screen readers and keyboard
 
+- The browser's own speech (`speechSynthesis`) usually has no voice in Chromium on Linux. Never let a game depend on it: use captions and `tell`.
+- The button that is lit must be the button in focus. A choice that moved only a highlight took the wrong card, because Space presses whatever has the focus.
 - `mirror(name, cells, at, press)` keeps the board as real buttons, out of sight. Call it whenever the board changes. Arrow keys move the game's cursor and the focus follows.
 - `tell(text)` is read when there is a pause: whose turn it is, what the opponent did, the first turn too. `urge(text)` is read at once, as the answer to a key.
 - What a key changes on a screen must be said too: `urge` the new choice and what it means. Messages that only appear, such as a round's result or "pass the keyboard on", need a `tell`. `I` should answer at every moment of the game, not only when a move can be made.
