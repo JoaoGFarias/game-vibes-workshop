@@ -1,0 +1,33 @@
+# Speed and release
+
+## Speed
+
+- Count draw calls (`renderer.info.render.calls`). Merge parts that never move with `fuse(group)` and draw many copies with `InstancedMesh`; 1,500 calls became under 500 in one game with no visible change.
+- Redraw shadows only when something moved (`shadows(moving)`).
+- The frame lowers sharpness when pictures come late and raises it again, draws less often behind a still screen, and at half rate while a board waits (`resting()`).
+- In hot loops over typed arrays, `for (let k = 4; k--;)` over a prepared list beat `for...of` by half. Measure before and after; most code doesn't matter.
+
+## Before publishing
+
+- [ ] `npm run check` and `npm run browser` pass
+- [ ] Every screen looked at in a dark and a light theme, and in German or French
+- [ ] A whole game played, ended, and **played again**; a saved game continued after a reload
+- [ ] `Esc` and `Q` lead back to the list from everywhere
+- [ ] `icon.svg` reads at 32 pixels; `README.md` has a picture, the keys, how to build and test, and what is *not* checked
+- [ ] Licences and credits for anything that isn't yours. Ideas may come from anywhere; code and art only where the licence allows
+- [ ] No personal paths, names or addresses: `git grep -nE "/home/|@"`
+- [ ] The owner has said yes to a public repository
+
+The repository is named `omarchy-<name>-game`, with `index.html` and `icon.svg` at the top, and then `omarchy games vibes install <url>` installs it. Everyone who installs it runs the code, so publish only what the tests passed on.
+
+## Afterwards
+
+- Look at the first CI run rather than assuming it passed. Queued is not passed.
+- Changing stored data? Read the old form too, or players lose their saves.
+- When a computer player changes, say so: people's results against it no longer compare.
+
+## While working
+
+- Heavy runs go at low priority (`nice -n 19`) with a sensible number of jobs; somebody else may be using the computer.
+- Look at a file before deleting it, above all in a game's folder: `scratch.html` may be the owner's.
+- Third-party programs may change the desktop when first run; AppImages can be picked up and moved by an AppImage helper. Unpack them in a cache folder (`--appimage-extract`) and run what is inside.
