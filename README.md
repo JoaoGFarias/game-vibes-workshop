@@ -20,4 +20,4 @@ The starter needs Node 24 or newer for its tests, and `playwright-cli`, which co
 
 ## Licence
 
-WTFPL (`LICENSE`): do what you like. The starter's frame grew out of the template in Omarchy's `omarchy-make-game` skill, which is MIT, so `starter/LICENSE-omarchy` goes along with every game made from it. The starter's translations were made by an AI and no native speaker has checked them.
+MIT (`LICENSE`). The starter's frame grew out of the template in Omarchy's `omarchy-make-game` skill, also MIT, so `starter/LICENSE-omarchy` goes along with every game made from it. The starter's translations were made by an AI and no native speaker has checked them.
