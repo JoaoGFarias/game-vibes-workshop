@@ -23,6 +23,7 @@
 
 - `mirror(name, cells, at, press)` keeps the board as real buttons, out of sight. Call it whenever the board changes. Arrow keys move the game's cursor and the focus follows.
 - `tell(text)` is read when there is a pause: whose turn it is, what the opponent did, the first turn too. `urge(text)` is read at once, as the answer to a key.
+- What a key changes on a screen must be said too: `urge` the new choice and what it means. Messages that only appear, such as a round's result or "pass the keyboard on", need a `tell`. `I` should answer at every moment of the game, not only when a move can be made.
 - `I` reads out where things stand. Write that text so a player could play from it alone.
 - Screens are dialogs: focus moves in when they open and what lies behind can't be reached. `Enter` on a focused button presses that button and doesn't start the round.
 - Automated checks don't replace a try with a real screen reader. Say which one was done.
@@ -33,8 +34,10 @@
 - Nothing flashes more than three times a second. Slow blinks to two or fewer.
 - Don't let colour alone carry meaning: add a shape, a mark or a word.
 - For **text** use `var(--text)`, `--bright`, `--soft`, and `--red-text`, `--orange-text`, `--yellow-text`, `--green-text`. They are moved toward black or white until they can be read. The theme's raw yellow on a light theme is about 2:1, far too weak. Don't put background-coloured text on an accent-coloured button; use an outline.
+- Look at everything at 640x360, about what 200% zoom leaves of a small screen. The shared styles get tighter below 420 pixels of height; give the game's own bars the same, and let the camera leave room for them. The title, pause and end screens must fit; the help and options scroll.
 - Offer a slower speed in games of reaction, each with its own best score (`bestKey()`), and pause when the window loses focus.
-- `PAD` in the page maps a gamepad's buttons to keys. Go through `ACTIONS` and give a button to every one a round can't do without (end the turn, pass, buy): a list copied from another game once left two of ours that no gamepad could finish. Lists picked by number need a way through with left and right. Test it in the browser with a pretend one: replace `navigator.getGamepads` with a function that returns an object with `buttons` and `axes`.
+- With a gamepad, the title, pause, end and options screens work by themselves: the stick goes from button to button, A presses, B goes back. So give every choice there a real button. `test-browser/5-gamepad.js` goes round all of them.
+- For the game itself, `PAD` in the page maps a gamepad's buttons to keys. Go through `ACTIONS` and give a button to every one a round can't do without (end the turn, pass, buy): a list copied from another game once left two of ours that no gamepad could finish. Lists picked by number need a way through with left and right. Test it in the browser with a pretend one, as `5-gamepad.js` does, and hold each press for whole frames.
 
 ## The log
 
