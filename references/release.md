@@ -10,7 +10,7 @@
 ## Before publishing
 
 - [ ] `npm run check` and `npm run browser` pass
-- [ ] Every screen looked at in a dark and a light theme, and in German or French
+- [ ] Every screen looked at in a dark and a light theme, and in German or French, and Chinese
 - [ ] A whole game played, ended, and **played again**; a saved game continued after a reload
 - [ ] `Esc` and `Q` lead back to the list from everywhere
 - [ ] `icon.svg` reads at 32 pixels; `README.md` has a picture, the keys, how to build and test, and what is *not* checked

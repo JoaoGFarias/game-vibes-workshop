@@ -40,7 +40,7 @@ For a living world (traffic, crowds, a story), unit tests of the parts leave mos
 
 ## Browser tests
 
-Each file in `test-browser/` is one async function run in the page, in order, with a reload in between, so saved games are tested as well. `scripts/browser.sh test-browser/3-everyone.js` runs one. `testlib/hooks.js` puts `window.T` into the test build only. Give it `state`, `g`, `tick(n)`, `busy` and `mine()`.
+Each file in `test-browser/` is one async function run in the page, in order, with a reload in between, so saved games are tested as well. `scripts/browser.sh test-browser/3-everyone.js` runs one. `testlib/hooks.js` puts `window.T` into the test build only. Give it `state`, `g`, `tick(n)`, `busy`, `mine()`, `words` and `end()`.
 
 - Wait for a condition, never for a fixed time. Wait until the computer has finished thinking before judging.
 - A script that plays whole games needs a player that always makes progress, or it will circle forever. Report how a stuck game looks before raising a limit.

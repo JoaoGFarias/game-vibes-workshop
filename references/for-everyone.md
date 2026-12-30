@@ -2,12 +2,22 @@
 
 ## Languages
 
-- Every text goes in `src/words.js`, one block for each language, with the same keys. In the page: `data-say="key"`. In code: `say('key', { n })`, or `fill(element, 'key')` when it names keys as `{Space}`.
-- Counts are `{ one: '1 tile', other: '{n} tiles' }`. Numbers in gaps are written the way the language does.
-- Never join sentence pieces in code; other languages order them differently. Give each whole sentence a key.
-- `test/words.test.js` checks that every language has every key, with the same gaps. `test-browser/4-languages.js` checks each screen in each language for cut-off text; German and French are the longest.
-- Text drawn into textures needs translating too, and may need a smaller size to fit.
+- Six languages: `en`, `pt`, `es`, `fr`, `de` and `zh` (Simplified Chinese). Every text goes in `src/words.js`, one block for each language, with the same keys. In the page: `data-say="key"`. In code: `say('key', { n })`, or `fill(element, 'key')` when it names keys as `{Space}`.
+- Counts are `{ one: '1 tile', other: '{n} tiles' }`. A language gives the forms it has: Chinese has only `{ other: '{n} 张牌' }`. Numbers in gaps are written the way the language does.
+- Never join sentence pieces in code; other languages order them differently. Give each whole sentence a key. For separate items use `listed(parts, LANG)` and for separate sentences `sentences(lines, LANG)`, not `join(', ')` or `join('. ')`: Chinese has its own comma and full stop. Both leave out empty parts.
+- `test/words.test.js` checks that every language has every key, with the same gaps and the right plural forms. `test-browser/4-languages.js` checks each screen in each language for cut-off text and for letters the fonts lack; German and French are the longest. It needs `words: WORDS[LANG]` and `end` in `testlib/hooks.js`; `end` finishes the round, so that the end screen has its words.
+- Text drawn into textures needs translating too, and may need a smaller size to fit. Write it with `FACE` as the font (`ctx.font = `28px ${FACE}``), or, with fonts of the game's own, put `${LANG === 'zh' ? `${HAN}, ` : ''}` before the last one.
+- To add a language: a block in `src/shared/words.js` (`language` is its own name for itself, which the options show), one in `src/words.js`, and its key in `turns` in `4-languages.js`, with `repeat` one higher. If the page needs a longer tag than the key, add it to `tagOf` in `src/shared/base.js`. Then look at every screen.
 - If a machine translated it, say so in the README and invite corrections.
+
+### Chinese
+
+- The key is `zh` and the page says `zh-CN`. Without that tag, or without a Simplified font named in the list, the browser may use Japanese shapes for the same characters. They look almost right, so nobody who can't read them notices; `4-languages.js` compares them.
+- Every Chinese system gets it. `zh-TW` and `zh-HK` read Traditional, but Simplified is easier for them than English.
+- Use the wide marks `，。！？：；（）`, with no space after them, and a space around key names and Latin words: `按 {Space} 开始`. The gap for a name takes no space, since the name is Chinese: `轮到{who}`.
+- A line may break after any character, so a narrow button or table cell turns into a column of single characters, and nothing counts as cut off. The shared styles keep short labels whole (`word-break: keep-all`), and the browser check counts their lines. Give new kinds of short label the same.
+- Look up what players call things. Word-for-word translations of game terms are the commonest mistake: a domino's double is 双牌, a round is 局, and the seats are 左家 and 右家.
+- The unit test refuses Traditional characters, narrow punctuation beside Chinese, and texts left in English. It can't tell whether a sentence is good.
 
 ## Screen readers and keyboard
 

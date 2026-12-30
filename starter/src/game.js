@@ -15,7 +15,7 @@ function reset() { g = begin(pick_); score = 0; hero.position.set(spot(g.at.x), 
 function herald(text, seconds = 1.6) { $('herald').textContent = text; $('herald').className = 'show'; clearTimeout(herald.timer); herald.timer = setTimeout(() => { $('herald').className = ''; }, seconds * 1000); }
 const place_ = ({ x, y }) => `${x + 1}, ${y + 1}`, standing = () => say('stands', { at: place_(g.at), gem: place_(g.gem), n: Math.ceil(g.left) });
 // The board as buttons, for screen readers.
-function describe() { mirror(say('board'), Array.from({ length: SIZE * SIZE }, (_, i) => { const s = { x: i % SIZE, y: Math.floor(i / SIZE) }, is = o => o.x === s.x && o.y === s.y; return `${place_(s)}${is(g.at) ? `, ${say('you')}` : is(g.gem) ? `, ${say('gem')}` : ''}`; }), g.at.y * SIZE + g.at.x, () => {}); }
+function describe() { mirror(say('board'), Array.from({ length: SIZE * SIZE }, (_, i) => { const s = { x: i % SIZE, y: Math.floor(i / SIZE) }, is = o => o.x === s.x && o.y === s.y; return listed([place_(s), is(g.at) ? say('you') : is(g.gem) && say('gem')], LANG); }), g.at.y * SIZE + g.at.x, () => {}); }
 function go(dx, dy) {
   const what = move(g, dx, dy, pick_);
   if (what === 'wall') { sound(140, 0.08, 'triangle', 100, 0.12); urge(say('wall')); return; }

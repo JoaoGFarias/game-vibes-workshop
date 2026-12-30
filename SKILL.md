@@ -1,6 +1,6 @@
 ---
 name: game-vibes-workshop
-description: Build and maintain larger Omarchy Game Vibes games properly - source split into tested modules with a one-file build, unit tests with full coverage and mutation testing, headless browser tests, five languages, accessibility, a log, difficulty levels and computer opponents (search, Monte Carlo, small neural networks in WebAssembly), performance, and publishing. Includes a working starter game. Use when making a Game Vibes game that is more than a quick toy, adding tests, languages, accessibility, logging or AI to one, making its computer opponent stronger or fairer, or preparing one for release. For a quick single-file game, omarchy-make-game is enough; load it alongside this for the frame, the look and three.js.
+description: Build and maintain larger Omarchy Game Vibes games properly - source split into tested modules with a one-file build, unit tests with full coverage and mutation testing, headless browser tests, six languages (Chinese among them), accessibility, a log, difficulty levels and computer opponents (search, Monte Carlo, small neural networks in WebAssembly), performance, and publishing. Includes a working starter game. Use when making a Game Vibes game that is more than a quick toy, adding tests, languages, accessibility, logging or AI to one, making its computer opponent stronger or fairer, or preparing one for release. For a quick single-file game, omarchy-make-game is enough; load it alongside this for the frame, the look and three.js.
 ---
 
 # Game Vibes workshop
@@ -46,7 +46,7 @@ test/              unit tests          test-browser/   scripts that play the rea
 3. **Check a saved game before going back to it**, by replaying its moves or checking every field, and start fresh if it doesn't hold up.
 4. **Measure instead of guessing.** "The new opponent is stronger" or "this is faster" needs a match or a timing, on a quiet computer, against the version players have now.
 5. **A failing check is a question, not a nuisance.** Find out whether the game or the check is wrong before changing either. A time limit is rarely the real reason.
-6. **Look at every screen** in a dark and a light theme and in the longest language before calling it done.
+6. **Look at every screen** in a dark and a light theme and in the longest language and in Chinese before calling it done.
 
 ## Keys that are taken
 
