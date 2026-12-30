@@ -17,6 +17,14 @@
 - **Recorded games** pin behaviour while you restructure: play seeded games, save what happened, compare. They show that something changed, not that it is right, so keep tests of the real rules beside them. Compare item by item, so a test stops at the first difference.
 - For anything with a reference (a published engine, an official rule book, known counts such as perft numbers), test against that rather than against your own output.
 
+## Games that never stand still
+
+For a living world (traffic, crowds, a story), unit tests of the parts leave most of the whole untested.
+
+- **Write a bot** that plays by the same inputs a player has: follow the arrow, take the nearest car, shoot who shoots. It needn't be clever. Run it through the whole game from several seeds. What it can't finish is either unfair or broken, so trace it before changing numbers: print where it is and what it wants every few seconds. Teach the bot what any person would do, such as leaving a car that burns, and fix the game for the rest.
+- **Record one whole playthrough**, and compare a fingerprint of everything that moves every ten seconds, stopping at the first difference. It proves the game can be finished, and notices almost any change to the rules within a second. It needs all luck to come from one seeded source. Record again when a change is meant, after reading what changed.
+- **Put the story in data**: a list of jobs, each a list of steps. Tests can then do every step of every job by placing people and cars where the step wants them, and check that every word and place it names exists.
+
 ## Mutation testing
 
 `scripts/mutation.mjs` lets StrykerJS work out the changes but runs them itself on the plain code. Stryker's own runner executes a copy with every change built in, about ten times slower for tight loops, and counts a slowed-down test that times out as a success.
@@ -27,6 +35,9 @@
 - It runs at the lowest priority on half the cores (`JOBS=4` for fewer). Set `STRYKER_DIR` to a folder with Stryker installed to skip installing it each time.
 - Never run it and a timing or a match at the same time.
 
+- A search that is only made slower by a change still gives the right answer, so record how many positions it looked at too. That closes most of what is left in a computer player.
+- Many leftovers show code that isn't needed: a limit that can't be reached, a default nobody uses, a start value that is always replaced. Take it out before writing a test or an exception for it.
+
 ## Browser tests
 
 Each file in `test-browser/` is one async function run in the page, in order, with a reload in between, so saved games are tested as well. `scripts/browser.sh test-browser/3-everyone.js` runs one. `testlib/hooks.js` puts `window.T` into the test build only. Give it `state`, `g`, `tick(n)`, `busy` and `mine()`.
@@ -36,6 +47,10 @@ Each file in `test-browser/` is one async function run in the page, in order, wi
 - A script may depend on the save left by the one before it, so running it alone can fail for that reason only.
 - Test pictures use `#seed=1`; saves are switched off then.
 - `browser.sh` writes and deletes `scratch.html`. If the folder already has a file of that name that isn't yours, change the name first.
+
+- Pretend presses must last whole frames (wait for two `requestAnimationFrame`s), not a number of milliseconds: a busy computer can skip a short press altogether. Wait until the game is idle first, or the press is rightly ignored.
+- When a check fails on one item only, don't blame the timing before looking: one such failure was a list whose highlight moved in the rules but wasn't redrawn. If the page is redrawn only when a summary of the state changes, everything that shows must be in that summary.
+- An item that can't fail (`out.shoots = true`) is worse than none.
 
 ## CI
 

@@ -26,6 +26,10 @@ Language models are a poor fit for opponents: large, slow and weaker than search
 - 11–13 or 27–29 says "about level". To show a small gain you need hundreds of games; a big one shows in twenty.
 - Compare speed (positions a second) as well as results.
 
+If the player tries whole turns and keeps the best, more tries are the cheapest strength there is. After the first dozen fixed ones, make each try a small random change to the best so far. In a hex battle game, 160 tries like that beat 16 fixed ones in 83 of 96 battles, for two seconds of thinking.
+
+Keep today's levels as they are and put the stronger player on top as a new one, so nobody's level gets harder overnight. Changes that win by less than the matches' own spread are luck: of five new weightings in a dominoes player, none was kept.
+
 ## A network inside the page
 
 A network of about a million numbers fits: one byte a number is about 1.1 MB, or 1.5 MB as text in `index.html`.
@@ -47,7 +51,7 @@ For a board game with search, a table of small shapes (every way to fill eight s
 2. **Prove it equals the slow rules** before training on it: count all positions some moves deep both ways, and compare its values with a plain search. Explain every difference (following forced moves further is one) by giving the plain search the same rule, until none is left.
 3. Let it play itself from random openings, a few milliseconds a move. Keep quiet positions, with the final result and what the search thought.
 4. Fit to a mix of both. Hold some games back, and watch the error on those only. Teach each position from both sides, so that it is worth the opposite to the other.
-5. Match the new against the old, as above. Drop it if it doesn't win.
+5. Match the new against the old, as above. Drop it if it doesn't win. In checkers, seven minutes of self-play on twelve threads were enough to beat the search it came from by 79 games to 1, with 16 draws, at equal time.
 
 ## In a thread
 
