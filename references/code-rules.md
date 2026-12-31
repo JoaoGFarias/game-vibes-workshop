@@ -38,3 +38,4 @@ For every game, new and old. The aim is code that a person or an agent can read 
 - Every lifted function adds one or two mutations, and no other: compare the lists of `mutants.mjs` before and after.
 - `if (…) { …; return; }` at the top of an `update` is good as it is. Lift out what stands inside the braces, not the test and the `return`.
 - Tests of rules don't see drawing. After lifting parts out of `draw`, run the browser checks before you push.
+- `unknown.mjs <game> <revision>` names what the page uses and nobody declares. Run it after `table.mjs`: a lost parameter called `event` becomes the browser's own `event`, so there is no error and all unit tests pass, but the choice at the end of a house never appeared. Only the browser checks saw it. Prefer names the browser doesn't have.

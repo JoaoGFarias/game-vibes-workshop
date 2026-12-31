@@ -12,4 +12,5 @@ node "$here/cut.mjs" "$2" "$plan" > "$cuts"
 node "$here/extract.mjs" . "$cuts"
 bash scripts/tidy.sh
 npm run --silent build
+node "$here/unknown.mjs" . HEAD
 npm run coverage

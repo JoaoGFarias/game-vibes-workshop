@@ -80,7 +80,7 @@ const namesOf = n =>
     walk(d.id);
     return out;
   });
-const uses = (body, names) => names.some(x => new RegExp(`(?<![.\\w$'])${x.replace(/\$/g, '\\$')}(?![\\w$'])`).test(body));
+const uses = (body, names) => names.some(x => new RegExp(`(?<![\\w$']|(?<!\\.\\.)\\.)${x.replace(/\$/g, '\\$')}(?![\\w$'])`).test(body));
 const key = t => (/^[a-z_$][\w$]*$/i.test(t) ? t : JSON.stringify(t));
 const made = entries.map(({ types, body }) => {
   let full = body;
