@@ -26,4 +26,4 @@ async () => {
   key(' ', 'Space');
   out.again = await until(() => T.state === 'playing' && T.g.score === 0);
   return JSON.stringify({ ok: !errs.length && Object.values(out).every(Boolean), out, errs });
-};
+}
