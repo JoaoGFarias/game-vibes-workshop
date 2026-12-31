@@ -70,7 +70,7 @@ Each file in `test-browser/` is one async function run in the page, in order, wi
 
 Every push runs everything, in three kinds of jobs side by side:
 
-- **Unit tests and coverage**, which also fail when `index.html` isn't what `src/` makes. Run `npm run build` before every push: unit tests don't notice two files using the same name.
+- **Unit tests and coverage**, which also fail when `index.html` isn't what `src/` makes. Run `npm run build` before every push: unit tests don't notice two files using the same name, and a browser then refuses the whole page. (The build puts the parts in a strict block, so that it also notices two functions; a plain `new Function` lets those pass.)
 - **Browser checks.** The runner has neither three.js nor a graphics card. The job fetches the file Omarchy ships, at a fixed commit and with a checksum, puts it beside the checkout, and lets Chrome draw in software (`--use-angle=swiftshader`). `THRIFT=8` makes `scripts/browser.sh` draw only every eighth picture, and makes each wait in a script also wait for pictures: a frame's `dt` is capped, so the game's clock falls behind the wall clock when pictures come slowly. A check that waits for a fixed time and then looks fails there; wait for the event itself.
 - **Mutation tests**, split into `"mutationParts"` in `package.json` (`PART=2/6` is the second sixth). Aim at five to ten minutes a part. GitHub's free plan runs 20 jobs at once, and a private repository uses up the account's free minutes.
 
