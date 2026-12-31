@@ -2,6 +2,7 @@
 
 ## Speed
 
+- Music gets an `AudioContext` of its own with `latencyHint: 'playback'`; sound effects keep the quick one. In one game gaps fell from 5% to under 1%. Notes go in a little ahead, bit by bit.
 - Count draw calls (`renderer.info.render.calls`). Merge parts that never move with `fuse(group)` and draw many copies with `InstancedMesh`; 1,500 calls became under 500 in one game with no visible change.
 - Redraw shadows only when something moved (`shadows(moving)`).
 - The frame lowers sharpness when pictures come late and raises it again, draws less often behind a still screen, and at half rate while a board waits (`resting()`).
@@ -32,5 +33,7 @@ The repository is named `omarchy-<name>-game`, with `index.html` and `icon.svg` 
 
 - Heavy runs go at low priority (`nice -n 19`) with a sensible number of jobs; somebody else may be using the computer.
 - Several helpers at once: one folder each for the game and one each for temporary files. Two scripts called `w.py` in a shared folder, and one helper ran the other's.
+- Never `cp` onto a path others share: it may be a link to somewhere else.
+- On a laptop, watch the battery: hours of tests can use more than the charger gives. Hold long runs while it is low or draining.
 - Look at a file before deleting it, above all in a game's folder: `scratch.html` may be the owner's.
 - Third-party programs may change the desktop when first run; AppImages can be picked up and moved by an AppImage helper. Unpack them in a cache folder (`--appimage-extract`) and run what is inside.

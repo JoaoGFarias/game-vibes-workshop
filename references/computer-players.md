@@ -16,6 +16,7 @@ Language models are a poor fit for opponents: large, slow and weaker than search
 
 ## Levels
 
+- Where a weak level adds chance to its scores, never add it to a forced win or loss, or the player sees it wander past a mate in one.
 - Make weaker levels think less or judge with a little noise, not blunder at random. Levels should differ clearly: about 75–85% wins against the one below.
 - Keep the level people already beat, and add a stronger one above it.
 - Let the hint and the review use the strongest player there is.

@@ -20,6 +20,10 @@
 ## Games that never stand still
 
 - By default a headless browser draws without the graphics card: two pictures a second on a busy computer, on five processor cores. `scripts/browser-gpu.json` makes it use the card, and checks that took minutes take seconds. Still write them for a slow computer. Wait for something in the game to happen (`until(() => car.moved)`), never for a fixed time; a limit on the whole script fails on a busy computer too, so watch for a game that stops making progress. Close the browser after each check: an open page keeps drawing.
+- Send keys to the element in focus (`document.activeElement`), not to `window`: a real key press goes there, and a button may take it. Wait a few frames after a screen changes before a gamepad press.
+- Open the page with something before it in the history (`history.length` above 1), or an accidental "leave the game" stays hidden.
+- A check that waits to see a short-lived state (a screen that opens and closes again within one frame) misses it. Compare the game's state before and after instead.
+- `#seed=1` runs don't save. Tests of saving need a run without a seed.
 - Levels with keys, doors or switches need a solver that walks each one from the start and proves that the exit can be reached and the key is needed. Placing each key where it could be reached at that moment is not enough: in one trial 9 of 1,000 generated dungeons still could not be finished.
 
 For a living world (traffic, crowds, a story), unit tests of the parts leave most of the whole untested.
@@ -34,12 +38,13 @@ For a living world (traffic, crowds, a story), unit tests of the parts leave mos
 
 The tests of a file run one after the other until one notices, so list the quick exact ones first and whole recorded games last. `bash scripts/mutation.sh src/rules.js` tries one file. Recorded games hide gaps: they notice a change by accident in one game and miss it in the next that shares the code, so every module needs exact cases of its own.
 
+Leave tables that only an eye can judge (how far an arm swings in a fight scene) out of the list, test what can be tested about them (every scene ends, nobody leaves the board), and say so in the README. Thousands of harmless unnoticed changes hide the few that matter.
+
 - `Unnoticed src/rules.js:40:12 ArithmeticOperator: a + b -> a - b` means no test failed. Write a test that would, or **simplify the code so the difference can't exist**. Many leftovers point at code that isn't needed.
 - Changes that truly make no difference: `// Stryker disable next-line <Mutator>: <why>`. Use it rarely and say why.
 - Keep display data (names, colours) out of the rules file, or test it.
 - It runs at the lowest priority on half the cores (`JOBS=4` for fewer). Set `STRYKER_DIR` to a folder with Stryker installed to skip installing it each time.
 - Never run it and a timing or a match at the same time.
-
 - A search that is only made slower by a change still gives the right answer, so record how many positions it looked at too. That closes most of what is left in a computer player.
 - Many leftovers show code that isn't needed: a limit that can't be reached, a default nobody uses, a start value that is always replaced. Take it out before writing a test or an exception for it.
 
@@ -52,7 +57,6 @@ Each file in `test-browser/` is one async function run in the page, in order, wi
 - A script may depend on the save left by the one before it, so running it alone can fail for that reason only.
 - Test pictures use `#seed=1`; saves are switched off then.
 - `browser.sh` writes and deletes `scratch.html`. If the folder already has a file of that name that isn't yours, change the name first.
-
 - Pretend presses must last whole frames (wait for two `requestAnimationFrame`s), not a number of milliseconds: a busy computer can skip a short press altogether. Wait until the game is idle first, or the press is rightly ignored.
 - When a check fails on one item only, don't blame the timing before looking: one such failure was a list whose highlight moved in the rules but wasn't redrawn. If the page is redrawn only when a summary of the state changes, everything that shows must be in that summary.
 - An item that can't fail (`out.shoots = true`) is worse than none.
