@@ -19,7 +19,7 @@
 
 ## Games that never stand still
 
-- A headless browser draws a 3D game at two pictures a second on a busy computer. Wait for something in the game to happen (`until(() => car.moved)`), never for a fixed time; a limit on the whole script fails on a busy computer too, so watch for a game that stops making progress. Close the browser after each check: an open page keeps drawing.
+- By default a headless browser draws without the graphics card: two pictures a second on a busy computer, on five processor cores. `scripts/browser-gpu.json` makes it use the card, and checks that took minutes take seconds. Still write them for a slow computer. Wait for something in the game to happen (`until(() => car.moved)`), never for a fixed time; a limit on the whole script fails on a busy computer too, so watch for a game that stops making progress. Close the browser after each check: an open page keeps drawing.
 - Levels with keys, doors or switches need a solver that walks each one from the start and proves that the exit can be reached and the key is needed. Placing each key where it could be reached at that moment is not enough: in one trial 9 of 1,000 generated dungeons still could not be finished.
 
 For a living world (traffic, crowds, a story), unit tests of the parts leave most of the whole untested.
