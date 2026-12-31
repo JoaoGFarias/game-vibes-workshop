@@ -43,6 +43,7 @@
 - Offer a slower speed in games of reaction, each with its own best score (`bestKey()`), and pause when the window loses focus.
 - With a gamepad, the title, pause, end and options screens work by themselves: the stick goes from button to button, A presses, B goes back. So give every choice there a real button. `test-browser/5-gamepad.js` goes round all of them.
 - For the game itself, `PAD` in the page maps a gamepad's buttons to keys. Go through `ACTIONS` and give a button to every one a round can't do without (end the turn, pass, buy): a list copied from another game once left two of ours that no gamepad could finish. Lists picked by number need a way through with left and right. Test it in the browser with a pretend one, as `5-gamepad.js` does, and hold each press for whole frames.
+- Every key and button can be changed by the player (options, Controls). `shared/binds.js` turns what is pressed into the key the game was written with, so game code never knows: keep listening through `ACTIONS`, `isHeld` and `wasPressed`, or to the key codes `ACTIONS` lists. An action is named on that page by `a_<action>` in the words, or by the help table's row for its key; give every action one of the two. Write keys in texts as `{E}`: they then show the player's own. `Esc` can't be given away, because it is the way out.
 
 ## The log
 
