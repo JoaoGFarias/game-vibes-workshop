@@ -37,3 +37,9 @@ The repository is named `omarchy-<name>-game`, with `index.html` and `icon.svg` 
 - On a laptop, watch the battery: hours of tests can use more than the charger gives. Hold long runs while it is low or draining.
 - Look at a file before deleting it, above all in a game's folder: `scratch.html` may be the owner's.
 - Third-party programs may change the desktop when first run; AppImages can be picked up and moved by an AppImage helper. Unpack them in a cache folder (`--appimage-extract`) and run what is inside.
+
+## Outside Omarchy
+
+- **On a website:** the page needs only `three.min.js` in the folder above it. `onWeb` in `src/shared/kit.js` tells a website from Game Vibes, and then Q and Escape go to `../` instead of back in the history. To try it, serve it on `127.0.0.2` (`python3 -m http.server --bind 127.0.0.2`): only your computer can reach that, and the game takes it for a website.
+- **As a download for Windows, Mac and Linux:** a zip with `index.html` (its `src="../three.min.js"` changed to `src="three.min.js"`), `three.min.js`, the licences of the game, the frame and three.js, and a short README. Attach it to a GitHub release under the same name each time, so that `releases/latest/download/<name>.zip` keeps working.
+- **Violence:** GitHub's rules cover Pages and repositories. Read them before you publish, put a page with a warning before a game for adults, and don't show in the picture what the warning is about.

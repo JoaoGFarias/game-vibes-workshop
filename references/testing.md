@@ -39,6 +39,8 @@ For a living world (traffic, crowds, a story), unit tests of the parts leave mos
 
 `scripts/mutation.mjs` lets StrykerJS work out the changes but runs them itself on the plain code. Stryker's own runner executes a copy with every change built in, about ten times slower for tight loops, and counts a slowed-down test that times out as a success.
 
+A test file that isn't in the `"mutation"` list doesn't count: coverage stays at 100% while the mutation run reports gaps your tests already close. When you add a test file, add it to the list of every file it exercises.
+
 The tests of a file run one after the other until one notices, so list the quick exact ones first and whole recorded games last. `bash scripts/mutation.sh src/rules.js` tries one file. Recorded games hide gaps: they notice a change by accident in one game and miss it in the next that shares the code, so every module needs exact cases of its own.
 
 Leave tables that only an eye can judge (how far an arm swings in a fight scene) out of the list, test what can be tested about them (every scene ends, nobody leaves the board), and say so in the README. Thousands of harmless unnoticed changes hide the few that matter.
@@ -83,3 +85,8 @@ A newer push cancels the run of the older one on the same branch, so a cancelled
 The runner is worth having for its differences too. Its sound ran at 44,100 Hz and showed that a game had made its reverb for 48,000 and stopped with an error on any other computer. Ask for the rate you made the sounds for: `new AudioContext({ sampleRate: 48000 })`.
 - Private repositories pay for minutes, and mutation tests use most of them. While a game is private its mutation tests run on your computer: a whole run, or one file at a time, writes `mutation-results.json` with a fingerprint of each file and its tests. Commit it. `node scripts/mutation-current.mjs` lists what is out of date, and the workflow prints the same. Once the repository is public, where minutes are free, the workflow runs them on every push again; `gh workflow run test.yml` runs them any time.
 - When every job fails within seconds and has no steps, the account is out of minutes: `gh api repos/<repo>/check-runs/<job>/annotations` says so.
+
+## Measuring speed
+
+- Start the browser with `--disable-frame-rate-limit --disable-gpu-vsync --enable-precise-memory-info`. Without them every game shows the screen's own pace (or 30 pictures a second in power-saver mode) and the same rounded memory. If all games give the same number, you measured the browser: try an empty page.
+- Write down the power mode (`powerprofilesctl get`) and the load (`uptime`) beside the numbers, and compare only numbers taken alike.
