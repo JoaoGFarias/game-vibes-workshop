@@ -11,6 +11,7 @@ function build() {
   for (const m of [hero, gem]) { m.castShadow = true; scene.add(m); }
 }
 function resized() { fitCamera(SIZE + 1, SIZE + 1, { tilt: 1, margin: 0.85 }); fitPixels(); }
+const pausesAway = () => true;                   // the clock runs: pause when the player turns to another window
 function reset() { g = begin(pick_); score = 0; hero.position.set(spot(g.at.x), 0.36, spot(g.at.y)); describe(); tell(standing()); }
 function herald(text, seconds = 1.6) { $('herald').textContent = text; $('herald').className = 'show'; clearTimeout(herald.timer); herald.timer = setTimeout(() => { $('herald').className = ''; }, seconds * 1000); }
 const place_ = ({ x, y }) => `${x + 1}, ${y + 1}`, standing = () => say('stands', { at: place_(g.at), gem: place_(g.gem), n: Math.ceil(g.left) });

@@ -23,6 +23,9 @@
 - Send keys to the element in focus (`document.activeElement`), not to `window`: a real key press goes there, and a button may take it. Wait a few frames after a screen changes before a gamepad press.
 - Open the page with something before it in the history (`history.length` above 1), or an accidental "leave the game" stays hidden.
 - A check that waits to see a short-lived state (a screen that opens and closes again within one frame) misses it. Compare the game's state before and after instead.
+- Let the page's address set up a scene (place, enemies, theme) and take pictures early. In one game they showed a building standing inside the maze and missing floors, which no unit test had noticed.
+- A game that pauses when it loses the focus also pauses under a screenshot tool. Give the scene address a way round it.
+- The starter runs only from a copy beside `three.min.js` (`~/Games/vibes/<name>`), not from inside this skill.
 - `#seed=1` runs don't save. Tests of saving need a run without a seed.
 - Levels with keys, doors or switches need a solver that walks each one from the start and proves that the exit can be reached and the key is needed. Placing each key where it could be reached at that moment is not enough: in one trial 9 of 1,000 generated dungeons still could not be finished.
 

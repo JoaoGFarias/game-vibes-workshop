@@ -30,6 +30,8 @@
 - `I` reads out where things stand. Write that text so a player could play from it alone.
 - Screens are dialogs: focus moves in when they open and what lies behind can't be reached. `Enter` on a focused button presses that button and doesn't start the round.
 - Automated checks don't replace a try with a real screen reader. Say which one was done.
+- Whatever can't be undone or weighs heavily needs a key of its own or a second press. In one of our games two quick presses of Space, meant to close a card, chose violence on the next.
+- A game with a clock says `const pausesAway = () => true;`, and pauses when its window loses the focus.
 
 ## Seeing and moving
 
