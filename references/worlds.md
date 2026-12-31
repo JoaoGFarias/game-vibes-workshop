@@ -11,6 +11,8 @@ Lessons from larger games: two driving games, a shooter, a racing game, a creatu
 ## Places
 
 - Prove that each place can be finished. A solver walks from the start, collects keys and reaches the exit. Test the solver too: give it three deliberately broken places, which it must refuse.
+- Describe a place as rooms, doors and lists of things strewn by a seeded die, and let a script draw the grid. Four levels took one sitting that way, and a test checks that the drawn files match their descriptions.
+- Let the solver also compare supplies with what must be fought, at every difficulty, and try each level from a bare start.
 - Let the solver's own order drive a bot through the real rules. That finds what the solver assumes and the game doesn't allow.
 - Moving step by step is replayed input to the same rules as moving freely, not a second set of rules.
 - On a road, measure the place along the road by looking only at the neighbouring tiles. Bridges, laps, gates and rails follow from it.
@@ -27,6 +29,8 @@ Lessons from larger games: two driving games, a shooter, a racing game, a creatu
 ## Balance
 
 - Measure with bots of different skill, a clumsy one included (late by a quarter of a second, imprecise). The clumsy bot must finish without getting stuck, and the good bot must not be bored.
+- Before making a level easier, look at how the bot loses. Twice it was the bot: it didn't climb out of a pool, and it stood in the frame of a shut door. A person would have done neither.
+- When recorded rounds change, try the old bot on the new rules first. That tells a changed rule from a changed bot.
 - After two failures in a row, make that one task a little easier, and say so on its card.
 - Write down what the numbers should be before measuring, and report it when they are missed.
 

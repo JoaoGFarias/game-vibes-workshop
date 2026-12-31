@@ -38,7 +38,7 @@ test/              unit tests          test-browser/   scripts that play the rea
 
 - **Edit `src/`, never `index.html`**, then `npm run build`. `npm test` fails if they differ. Commit both: Game Vibes installs `index.html` straight from the repository.
 - `// @include name.js` in the page becomes that file without its `import` lines and the word `export`, so parts can import from each other for the tests (no `as` names: in the page there is only one scope). All parts share one scope, so two may not use the same name; the build stops if they do. `'@file name'` becomes that file's bytes as base64.
-- With several games, keep one copy of `src/shared/` as the master, change it there, and copy it to the others.
+- With several games, keep one copy of `src/shared/` as the master, change it there, and copy it to the others. Compare the copies with a script now and then (a checksum of each file is enough): copies drift, and the older-looking one may be the better.
 
 ## The rules that saved the most trouble
 

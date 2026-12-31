@@ -48,6 +48,8 @@ Leave tables that only an eye can judge (how far an arm swings in a fight scene)
 - Keep display data (names, colours) out of the rules file, or test it.
 - It runs at the lowest priority on half the cores (`JOBS=4` for fewer). Set `STRYKER_DIR` to a folder with Stryker installed to skip installing it each time.
 - Never run it and a timing or a match at the same time.
+- Files that compare measured numbers (metres, seconds) can be listed under `"mutationLimits"` in `package.json`. There a change of `<` to `<=` that nobody notices is counted apart, as a limit. Say so in the README.
+- A change can turn a loop into one that fills the memory, and a GitHub runner then dies with "received a shutdown signal" and no failed test. The runs are capped at 1.5 GB for that reason.
 - A search that is only made slower by a change still gives the right answer, so record how many positions it looked at too. That closes most of what is left in a computer player.
 - Many leftovers show code that isn't needed: a limit that can't be reached, a default nobody uses, a start value that is always replaced. Take it out before writing a test or an exception for it.
 
@@ -63,6 +65,8 @@ Each file in `test-browser/` is one async function run in the page, in order, wi
 - Pretend presses must last whole frames (wait for two `requestAnimationFrame`s), not a number of milliseconds: a busy computer can skip a short press altogether. Wait until the game is idle first, or the press is rightly ignored.
 - When a check fails on one item only, don't blame the timing before looking: one such failure was a list whose highlight moved in the rules but wasn't redrawn. If the page is redrawn only when a summary of the state changes, everything that shows must be in that summary.
 - An item that can't fail (`out.shoots = true`) is worse than none.
+- For anything that is won by repeated presses, press until it happens, with an upper limit. A number of presses that is enough here is too few on a slow runner.
+- To count the lines of a text, compare where its boxes begin and end. Two fonts on one line have boxes of different height, and a check by rounded bottoms calls that two lines.
 
 ## CI
 
