@@ -10,6 +10,8 @@ For every game, new and old. The aim is code that a person or an agent can read 
 
 ## Refactoring a game
 
+- Start with `npm run tidy` (`scripts/tidy.mjs`): Prettier puts one statement on each line, `const a = 1, b = 2` becomes two statements, and the file is written only if the syntax trees before and after are equal. That proof replaces pictures and recorded rounds for this step.
+- A formatter can widen a Stryker exception without a word: `disable next-line` holds for one line, and a `restore` at the end of a block is never read. The tool takes care of both. Compare how many changes are left out before and after; one game would have gone from 16 to 88.
 - One file, or one idea, for each commit. All tests pass before every push.
 - Don't change rules, numbers or texts in the same commit. Recorded rounds must still play out exactly as before: that is the proof that nothing changed.
 - Change `src/shared/` in the master copy only, and then copy it to every game.
