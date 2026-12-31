@@ -16,6 +16,7 @@ Read only what the task needs:
 | A computer opponent, difficulty levels, neural networks | `references/computer-players.md` |
 | A world to walk or drive in, a story, balance, files from other players | `references/worlds.md` |
 | Speed, publishing, updating a published game | `references/release.md` |
+| Writing or tidying code | `references/code-rules.md` |
 
 ## Starting
 
