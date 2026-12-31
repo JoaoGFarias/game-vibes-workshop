@@ -67,3 +67,13 @@ Each file in `test-browser/` is one async function run in the page, in order, wi
 ## CI
 
 `.github/workflows/test.yml` needs **Node 24**: `--test-isolation=none` does not exist in Node 22, and there every mutation run fails.
+
+Every push runs everything, in three kinds of jobs side by side:
+
+- **Unit tests and coverage**, which also fail when `index.html` isn't what `src/` makes. Run `npm run build` before every push: unit tests don't notice two files using the same name.
+- **Browser checks.** The runner has neither three.js nor a graphics card. The job fetches the file Omarchy ships, at a fixed commit and with a checksum, puts it beside the checkout, and lets Chrome draw in software (`--use-angle=swiftshader`). `THRIFT=8` makes `scripts/browser.sh` draw only every eighth picture, and makes each wait in a script also wait for pictures: a frame's `dt` is capped, so the game's clock falls behind the wall clock when pictures come slowly. A check that waits for a fixed time and then looks fails there; wait for the event itself.
+- **Mutation tests**, split into `"mutationParts"` in `package.json` (`PART=2/6` is the second sixth). Aim at five to ten minutes a part. GitHub's free plan runs 20 jobs at once, and a private repository uses up the account's free minutes.
+
+A newer push cancels the run of the older one on the same branch, so a cancelled run says nothing about the tests. A script that presses the pad's Start on the title screen leaves the page (that is the way back to Game Vibes): stop early, and say why, when a round doesn't start.
+
+The runner is worth having for its differences too. Its sound ran at 44,100 Hz and showed that a game had made its reverb for 48,000 and stopped with an error on any other computer. Ask for the rate you made the sounds for: `new AudioContext({ sampleRate: 48000 })`.
