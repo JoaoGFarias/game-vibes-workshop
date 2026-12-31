@@ -14,6 +14,7 @@ Read only what the task needs:
 | Tests, coverage, mutation, browser checks, CI | `references/testing.md` |
 | Languages, screen readers, gamepad, motion, colour, the log | `references/for-everyone.md` |
 | A computer opponent, difficulty levels, neural networks | `references/computer-players.md` |
+| A world to walk or drive in, a story, balance, files from other players | `references/worlds.md` |
 | Speed, publishing, updating a published game | `references/release.md` |
 
 ## Starting
