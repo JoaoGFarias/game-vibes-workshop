@@ -17,3 +17,24 @@ For every game, new and old. The aim is code that a person or an agent can read 
 - Change `src/shared/` in the master copy only, and then copy it to every game.
 - Compare pictures of the same seeded scene before and after, since tests don't see the drawing.
 - Run the mutation tests of a changed rules file. Simpler code often leaves fewer unnoticed changes; delete exceptions that are no longer needed.
+
+### Names
+
+`scripts/refactor/short.mjs <game>` lists names of one or two letters that live over many lines. Write a list (`src/rules.js:120 b board`, `src/rules.js:10-400 p player`, `* g game` for a name all parts share) and run `scripts/refactor/names.sh <game folder> <list>`. It renames within scope, in the tests too, and proves with syntax trees that nothing else changed.
+
+- The same thing has the same name in every file: the state of a round is `game` (or the game's own word: `race`, `world`, `visit`), a 2D drawing context is `ink` or `pen`, what was read back is `saved`.
+- Leave `i`, `j`, `x`, `y`, `z`, `dx`, `a` and `b` in a sort, `t` for a share of time. A wrong name is worse than a short one.
+- The tool lists comments that still use an old name. Correct them by hand.
+
+### Long functions
+
+`scripts/refactor/long.mjs <game>` lists functions with many lines or many decisions. In all our games the worst were the same: `draw`, `update`, `tick`, and the function that plays events.
+
+- A function that does ten jobs in a row becomes ten calls, so that it reads as a list of steps. Write a plan (`drawFlames | first words of the first line | first words of the last line | What it does.`) and run `scripts/refactor/lift.sh <game folder> <src/file.js> <plan>`. It works out the parameters, and refuses a cut that a `return`, a `break` or a callback would make wrong.
+- A chain of `if (event.type === 'a') … else if …` becomes a table with one function for each event: `node scripts/refactor/table.mjs <file> <function> <TABLE>`.
+- `neat.mjs` then puts the parameters in the caller's order and takes parts of an object (`me`, `city`) out inside. `unused.mjs` finds what the caller no longer needs.
+- More than six parameters mean that the cut is in the wrong place, or that some values belong together in an object.
+- Leave alone: hot inner loops of a computer player, long lists of shapes, a function that is long but does one thing.
+- Every lifted function adds one or two mutations, and no other: compare the lists of `mutants.mjs` before and after.
+- `if (…) { …; return; }` at the top of an `update` is good as it is. Lift out what stands inside the braces, not the test and the `return`.
+- Tests of rules don't see drawing. After lifting parts out of `draw`, run the browser checks before you push.
