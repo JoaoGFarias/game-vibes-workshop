@@ -18,6 +18,10 @@ Then ask for a game, or start one yourself:
 
 The starter needs Node 24 or newer for its tests, and `playwright-cli`, which comes with Omarchy, for its browser tests. The game itself needs nothing.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Licence
 
 MIT (`LICENSE`). The starter's frame grew out of the template in Omarchy's `omarchy-make-game` skill, also MIT, so `starter/LICENSE-omarchy` goes along with every game made from it. The starter's translations were made by an AI and no native speaker has checked them.
