@@ -10,6 +10,9 @@
 
 ## Before publishing
 
+- **No links in the repository.** Omarchy's installer leaves symbolic links out, so a file that is a link is missing on the player's computer. Use a copy and a test that both are the same.
+- **Look at the address in your commits** (`git log --format=%ae`) before the first push. GitHub's no-reply address keeps your own out of public history.
+
 - [ ] `npm run check` and `npm run browser` pass
 - [ ] Every screen looked at in a dark and a light theme, and in German or French, and Chinese
 - [ ] A whole game played, ended, and **played again**; a saved game continued after a reload
@@ -51,3 +54,5 @@ The repository is named `omarchy-<name>-game`, with `index.html` and `icon.svg` 
 - **On a website:** the page needs only `three.min.js` in the folder above it. `onWeb` in `src/shared/kit.js` tells a website from Game Vibes, and then Q and Escape go to `../` instead of back in the history. To try it, serve it on `127.0.0.2` (`python3 -m http.server --bind 127.0.0.2`): only your computer can reach that, and the game takes it for a website.
 - **As a download for Windows, Mac and Linux:** a zip with `index.html` (its `src="../three.min.js"` changed to `src="three.min.js"`), `three.min.js`, the licences of the game, the frame and three.js, and a short README. Attach it to a GitHub release under the same name each time, so that `releases/latest/download/<name>.zip` keeps working.
 - **Violence:** GitHub's rules cover Pages and repositories. Read them before you publish, put a page with a warning before a game for adults, and don't show in the picture what the warning is about.
+- **On itch.io:** a zip with `index.html` at the top and everything beside it. The game runs in a frame there, so there is no list to go back to: make `canLeave` always false in that package, or Q leads players to an empty page. Try it inside an `<iframe>` of the size you will give on the page. Let a script make the package from the finished `index.html`, and let it stop when a text it replaces isn't there exactly once.
+- **Shops have rules about AI.** itch.io wants it declared; some portals and jams exclude it, code included. Read the page of the shop or jam itself, not a list that mentions it.

@@ -79,6 +79,9 @@ Each file in `test-browser/` is one async function run in the page, in order, wi
 - An item that can't fail (`out.shoots = true`) is worse than none.
 - For anything that is won by repeated presses, press until it happens, with an upper limit. A number of presses that is enough here is too few on a slow runner.
 - To count the lines of a text, compare where its boxes begin and end. Two fonts on one line have boxes of different height, and a check by rounded bottoms calls that two lines.
+- One browser run per game at a time: two at once share a session and disturb each other.
+- Wait for the state you need (`until(() => T.form || T.state === 'playing')`), not for the first change. A check that looks a moment too early passes here and fails on a slow computer.
+- A new chapter or mode goes into the language check the day it is made, or nobody notices cut-off texts in it.
 
 ## CI
 
