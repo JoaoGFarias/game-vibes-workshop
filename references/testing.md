@@ -90,3 +90,14 @@ The runner is worth having for its differences too. Its sound ran at 44,100 Hz a
 
 - Start the browser with `--disable-frame-rate-limit --disable-gpu-vsync --enable-precise-memory-info`. Without them every game shows the screen's own pace (or 30 pictures a second in power-saver mode) and the same rounded memory. If all games give the same number, you measured the browser: try an empty page.
 - Write down the power mode (`powerprofilesctl get`) and the load (`uptime`) beside the numbers, and compare only numbers taken alike.
+
+## Labels over the scene: force the widest case
+
+A check that only looks at the hand, map or score that happens to come up finds an overlap once in fifty runs, and then looks flaky. It isn't: it found a real fault. Before running it again, read which two elements it names.
+
+- Set the worst case by hand: the longest word for each state, the largest number, everybody showing something at once, in every language, in the smallest window.
+- Compare every label with every other one, also those in the middle of the scene.
+- A screen that is drawn anew only on a change needs a real change (press a key), or the check measures the old text.
+- First show that the new check fails on the old game.
+- Moving one label away can push it onto its other neighbour, so measure all pairs again after each change.
+- A push of many repositories of one organisation shares one queue of GitHub jobs: runs may wait half an hour without anything being wrong.
