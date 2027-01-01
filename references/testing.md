@@ -17,6 +17,16 @@
 - **Recorded games** pin behaviour while you restructure: play seeded games, save what happened, compare. They show that something changed, not that it is right, so keep tests of the real rules beside them. Compare item by item, so a test stops at the first difference.
 - For anything with a reference (a published engine, an official rule book, known counts such as perft numbers), test against that rather than against your own output.
 
+### Checks that don't stop a test
+
+Import `{ test, assert }` from `testlib/soft.js`, not from Node. Every check of a test then runs, and at the end the test fails with the whole list and the place of each, so one run shows all that is wrong.
+
+- `assert.must.ok(x)` and `assert.fail()` stop at once. Use them where the rest makes no sense without it. Rarely needed: if the code then breaks by itself, what was collected before is shown too.
+- Twenty failures stop a test, so that `while (...) assert.ok(...)` still ends.
+- `SOFT=off` stops at the first failure. The mutation runner sets it, as it only needs to know whether something fails.
+- `CHECKS=<file> npm test` writes how many checks each test ran. A test with 0 tests nothing.
+- `test/soft.test.js` proves that a failure is never swallowed, and that no test file goes round the helper.
+
 ## Games that never stand still
 
 - By default a headless browser draws without the graphics card: two pictures a second on a busy computer, on five processor cores. `scripts/browser-gpu.json` makes it use the card, and checks that took minutes take seconds. Still write them for a slow computer. Wait for something in the game to happen (`until(() => car.moved)`), never for a fixed time; a limit on the whole script fails on a busy computer too, so watch for a game that stops making progress. Close the browser after each check: an open page keeps drawing.
