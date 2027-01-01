@@ -23,6 +23,14 @@
 
 The repository is named `omarchy-<name>-game`, with `index.html` and `icon.svg` at the top, and then `omarchy games vibes install <url>` installs it. Everyone who installs it runs the code, so publish only what the tests passed on.
 
+## Versions
+
+- One source: `version` in `package.json`. The build puts it where the code says `'@version'`; the options, the log and the saves show it, and `test/version.test.js` fails if they differ.
+- What a player notices goes under "## Next" in `CHANGELOG.md`, in the same change. MAJOR: saves, best scores or shared codes from before no longer work or compare. MINOR: something new, or changed rules. PATCH: repairs, speed, texts. Tests and documents alone make no version.
+- `npm run release -- minor` refuses with uncommitted work, with nothing under Next, or if GitHub's tests for that commit aren't green. It commits and makes an annotated tag (`same` keeps the number, for a first tag). Then `git push --follow-tags`.
+- A pushed tag is never moved. A mistake gets a new number.
+- `omarchy games vibes install` always clones the newest state of the main branch and can't take a tag. So `main` must always be playable.
+
 ## Afterwards
 
 - Look at the first CI run rather than assuming it passed. Queued is not passed.
