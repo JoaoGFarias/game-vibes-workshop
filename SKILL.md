@@ -15,6 +15,7 @@ Read only what the task needs:
 | Languages, screen readers, gamepad, motion, colour, the log | `references/for-everyone.md` |
 | A computer opponent, difficulty levels, neural networks | `references/computer-players.md` |
 | A world to walk or drive in, a story, balance, files from other players | `references/worlds.md` |
+| Anything that moves, falls, crashes or is aimed at | `references/physics.md` |
 | Speed, publishing, updating a published game | `references/release.md` |
 | Writing, tidying or refactoring code (tools in `scripts/refactor/`) | `references/code-rules.md` |
 
