@@ -8,7 +8,7 @@ async () => {
     for (const type of ['keydown', 'keyup']) window.dispatchEvent(new KeyboardEvent(type, { key: k, code: c, bubbles: true }));
   };
   const until = async f => {
-    for (let i = 0; i < 100 && !f(); i++) await wait(30);
+    for (let i = 0; i < 200 && !f(); i++) await wait(30);
     return !!f();
   };
   addEventListener('error', e => errs.push(e.message));
@@ -21,9 +21,14 @@ async () => {
   key('Escape', 'Escape');
   out.resumed = await until(() => T.state === 'playing');
   T.tick(120 * 31);
-  out.ended = T.state === 'won';
+  out.momentSeen = T.state === 'ending' && !$('over').classList.contains('show');
+  out.ended = await until(() => T.state === 'won');
   out.told = /3/.test($('over-detail').textContent);
   key(' ', 'Space');
   out.again = await until(() => T.state === 'playing' && T.g.score === 0);
+  T.tick(120 * 31);
+  await wait(700); // the key that ended the round doesn't count at once
+  key(' ', 'Space');
+  out.skipped = T.state === 'ending' && (await until(() => T.state === 'won'));
   return JSON.stringify({ ok: !errs.length && Object.values(out).every(Boolean), out, errs });
 }

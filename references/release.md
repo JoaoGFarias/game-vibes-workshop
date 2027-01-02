@@ -25,6 +25,7 @@
 - [ ] The owner has said yes to a public repository
 
 The repository is named `omarchy-<name>-game`, with `index.html` and `icon.svg` at the top, and then `omarchy games vibes install <url>` installs it. Everyone who installs it runs the code, so publish only what the tests passed on.
+- **Say what the game is in its page.** Beside the description: `<meta name="game-category" content="board">`, `game-players` ("1-2"), `game-input` ("keyboard mouse gamepad", each enough by itself) and, only for adults, `game-adult` with the reason. Proposed to the plugin Game Hunter on 2 January 2027 (smolamSK/omarchy-gamehunt, pull request 2); until somebody reads them they do no harm.
 
 ## Versions
 

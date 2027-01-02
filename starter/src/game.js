@@ -40,6 +40,8 @@ function resized() {
   fitPixels();
 }
 
+// How long the last moment is seen before the page with the words covers it. `draw` shows it while state is 'ending'.
+const lastMoment = () => (calm() ? 1.2 : 2);
 const pausesAway = () => true; // the clock runs: pause when the player turns to another window
 function reset() {
   g = begin(pick_);
@@ -111,7 +113,9 @@ function draw(dt) {
   put_('tip', state === 'playing' ? say('tip') : '');
   document.body.classList.toggle('playing', state === 'playing');
   const near = (from, to) => (calm() ? to : THREE.MathUtils.damp(from, to, 18, dt));
+  // Time is up: the gem that got away sinks into the board, and the ball comes to rest.
+  const sunk = state === 'ending' && !calm() ? clamp(sinceEnd() / 1.2, 0, 1) : Number(g.left === 0);
   hero.position.set(near(hero.position.x, spot(g.at.x)), 0.36, near(hero.position.z, spot(g.at.y)));
-  gem.position.set(spot(g.gem.x), 0.45, spot(g.gem.y));
+  gem.position.set(spot(g.gem.x), 0.45 - sunk, spot(g.gem.y));
   if (!calm()) gem.rotation.y += dt * 2;
 }

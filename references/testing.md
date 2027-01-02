@@ -82,6 +82,9 @@ Each file in `test-browser/` is one async function run in the page, in order, wi
 - One browser run per game at a time: two at once share a session and disturb each other.
 - Wait for the state you need (`until(() => T.form || T.state === 'playing')`), not for the first change. A check that looks a moment too early passes here and fails on a slow computer.
 - A new chapter or mode goes into the language check the day it is made, or nobody notices cut-off texts in it.
+- **Play the whole game on video once before a release**, with programs that reach the real ending, and look at it as a stranger would. Fifteen games with every test green still had wrong sentences on their last pages, a boss that never acted and a camera behind a van.
+- The page at the end is checked in every situation: won, lost, last level, nothing left to play, and again after the story is over. What it says about a key is what the key does.
+- A control that a README promises gets a check or is not promised. One game claimed the mouse for weeks.
 
 ## CI
 
